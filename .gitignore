@@ -1,0 +1,47 @@
+# Environment files
+.env
+.env.*
+!*.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+
+# Python caches
+**/__pycache__/
+**/*.py[cod]
+**/*.pyo
+.mypy_cache/
+.pytest_cache/
+
+# Compiled/binary artifacts
+**/*.dll
+**/*.exe
+**/*.so
+**/*.dylib
+
+# Tools: summaries outputs and vendor binaries
+/tools/summaries/output/
+/tools/summaries/summary_generator.log
+/tools/summaries/DiscordChatExporter/**
+!tools/summaries/DiscordChatExporter/.gitkeep
+
+# Logs and outputs
+*.log
+
+# Editor
+.vscode/
+.idea/
+
+# Docker artifacts
+*.pid
+
+# Notebooks
+**/.ipynb_checkpoints/
+
+.DS_Store

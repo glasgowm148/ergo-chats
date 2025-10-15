@@ -1,0 +1,17 @@
+id: telegram
+as_token: ${TELEGRAM_AS_TOKEN}
+hs_token: ${TELEGRAM_HS_TOKEN}
+namespaces:
+    users:
+    - exclusive: true
+      regex: '@telegram_.*:matrix\.ergonaut\.space'
+    - exclusive: true
+      regex: '@telegrambot:matrix\.ergonaut\.space'
+    aliases:
+    - exclusive: true
+      regex: \#telegram_.*:matrix\.ergonaut\.space
+url: 'http://localhost:29317'
+sender_localpart: telegrambot
+rate_limited: false
+de.sorunome.msc2409.push_ephemeral: true
+receive_ephemeral: true

@@ -1,0 +1,19 @@
+services:
+  bridge:
+    image: dock.mau.dev/mautrix/telegram:latest
+    container_name: mautrix_telegram_bridge
+    restart: unless-stopped
+    volumes:
+      - ./data:/data
+    network_mode: host
+
+  db:
+    image: postgres:15-alpine
+    container_name: mautrix_telegram_db
+    restart: unless-stopped
+    volumes:
+      - ./database:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=mautrixtelegram
+      - POSTGRES_USER=mautrixtelegram
+      - POSTGRES_PASSWORD=${DOCKER_POSTGRES_PASSWORD}

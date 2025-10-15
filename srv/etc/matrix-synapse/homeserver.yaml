@@ -1,0 +1,85 @@
+server_name: "matrix.ergonaut.space"
+public_baseurl: https://matrix.ergonaut.space
+pid_file: /run/matrix-synapse/homeserver.pid
+signing_key_path: "/etc/matrix-synapse/matrix.ergonaut.space.signing.key"
+
+database:
+  name: psycopg2
+  args:
+    user: synapse_user
+  password: "${HOMESERVER_DATABASE_PASSWORD}"
+    database: synapse
+    host: /var/run/postgresql
+    cp_min: 5
+    cp_max: 10
+
+log_config: "/etc/matrix-synapse/matrix.ergonaut.space.log.config"
+
+listeners:
+  - port: 8008
+    bind_addresses:
+      - '::1'
+      - '127.0.0.1'
+    type: http
+    tls: false
+    x_forwarded: true
+    resources:
+      - names: [client, federation]
+        compress: false
+  - port: 9000
+    type: metrics
+    bind_addresses: ['::1', '127.0.0.1']
+
+enable_registration: true
+enable_registration_captcha: true
+recaptcha_public_key: "${HOMESERVER_RECAPTCHA_PUBLIC_KEY}"
+recaptcha_private_key: "${HOMESERVER_RECAPTCHA_PRIVATE_KEY}"
+
+url_preview_enabled: true
+
+url_preview_ip_range_blacklist:
+  - '127.0.0.0/8'
+  - '10.0.0.0/8'
+  - '172.16.0.0/12'
+  - '192.168.0.0/16'
+  - '100.64.0.0/10'
+  - '169.254.0.0/16'
+  - '::1/128'
+  - 'fe80::/10'
+  - 'fc00::/7'
+
+allow_guest_access: true
+allow_public_rooms_over_federation: true
+allow_cors: false
+enable_authenticated_media: true
+
+macaroon_secret_key: "${HOMESERVER_MACAROON_SECRET_KEY}"
+registration_shared_secret: "${HOMESERVER_REGISTRATION_SHARED_SECRET}"
+trusted_key_servers:
+  - server_name: "matrix.org"
+
+suppress_key_server_warning: true
+
+media_store_path: /mnt/HC_Volume_31347965/media_store
+max_upload_size: 100M
+
+federation_verify_certificates: true
+
+report_stats: false
+app_service_config_files:
+  - /etc/matrix-synapse/discord-registration.yaml
+  - /etc/matrix-synapse/telegram-registration.yaml
+#  - /etc/matrix-synapse/signal-registration.yaml
+#  - /etc/matrix-synapse/mautrix-whatsapp-registration.yaml
+
+# ---- Event retention to keep DB from growing forever ----
+retention:
+  enabled: true
+  default_policy:
+    min_lifetime: 1d
+    max_lifetime: 30d
+  purge_jobs:
+    - name: daily
+      interval: 1d
+      max_lifetime: 30d
+ max_lifetime: 30d
